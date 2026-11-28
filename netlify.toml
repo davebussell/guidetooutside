@@ -8,6 +8,7 @@
 [build.environment]
   NODE_VERSION = "22"
   NEXT_PUBLIC_SITE_URL = "https://guidetooutside.com"
+  NEXT_PUBLIC_GA_ID = "G-QK0ETT28BD"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
