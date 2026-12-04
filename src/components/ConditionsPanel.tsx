@@ -104,7 +104,7 @@ export function ConditionsPanel({ data }: { data: LocalData }) {
         />
       </div>
 
-      <div className="mt-3 card rounded-tile p-4 overflow-x-auto">
+      <div className="mt-3 card rounded-tile p-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
         <div className="flex items-center justify-between">
           <p className="eyebrow">7-day forecast</p>
           <p className="text-xs text-ink-2">Local time</p>

@@ -161,7 +161,7 @@ export default async function CropPage({ params }: { params: Promise<Params> }) 
       <section id="store" className="mt-12 scroll-mt-24">
         <p className="eyebrow text-moss">Storage</p>
         <h2 className="font-display mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Storing {lower}</h2>
-        <div className="mt-5 overflow-x-auto">
+        <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead>
               <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-2">

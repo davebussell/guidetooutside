@@ -29,8 +29,12 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   const ga = process.env.NEXT_PUBLIC_GA_ID;
   return (
     <>
+      {/* Skip link (WCAG 2.4.1): hidden until a keyboard user tabs to it. */}
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-black">
+        Skip to the content
+      </a>
       <SiteHeader />
-      <main className="flex-1 overflow-x-clip">{children}</main>
+      <main id="main" className="flex-1 overflow-x-clip">{children}</main>
       <SiteFooter />
       {/* Counts clicks out to conservation organisations as the GA4 event org_out (no-op without gtag). */}
       <OutboundClicks />

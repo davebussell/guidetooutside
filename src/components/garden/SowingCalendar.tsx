@@ -155,7 +155,7 @@ export function SowingCalendar({
           <p className="text-sm text-ink-2">Worked out from {tempsSource(climate)}, the rainfall and frost records, and the day length</p>
         )}
       </div>
-      <div className="mt-4 overflow-x-auto">
+      <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
         <table className="w-full min-w-[360px] table-fixed border-collapse text-sm">
           <colgroup>
             <col className="w-[34%] sm:w-[22%]" />

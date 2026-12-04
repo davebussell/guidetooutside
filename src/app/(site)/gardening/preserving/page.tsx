@@ -172,7 +172,7 @@ export default function PreservingPage() {
           this site gives its time for 0–300 m; adjust from this table. Most coastal and lowland towns are under 300 m; the Canadian Prairies lie at 500–1,100 m, and Denver and
           the Colorado Front Range at about 1,600 m.
         </p>
-        <div className="mt-5 overflow-x-auto">
+        <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
               <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-2">

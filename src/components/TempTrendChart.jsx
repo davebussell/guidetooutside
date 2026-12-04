@@ -59,7 +59,7 @@ export const TempTrendChart = function ({ high: e, low: c, water: h, waterLabel:
         </button>
       </div>
       {k ? (
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
           <table className="w-full text-sm border-collapse min-w-[34rem]">
             <caption className="sr-only">Average monthly air and water temperature in °C</caption>
             <thead>

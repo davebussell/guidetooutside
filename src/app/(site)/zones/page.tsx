@@ -198,7 +198,7 @@ function AbroadByZone() {
 /** The RHS scale beside the USDA zones: a British scale, shown while Europe is served. */
 function RhsRatings() {
   return (
-    <div className="card p-5 overflow-x-auto">
+    <div className="card p-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
       <p className="eyebrow text-moss">RHS hardiness ratings</p>
       <p className="mt-1 text-sm text-ink-2">
         The Royal Horticultural Society rates plants H1a (tropical glasshouse) to H7 (very hardy) by the winter minimum they tolerate. Read a place&apos;s average coldest

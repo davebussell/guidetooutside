@@ -23,6 +23,17 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Netlify-CDN-Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=604800, durable" }, vary],
       },
       {
+        // Security headers on every response (2026-12-03 audit: none were sent). Geolocation stays allowed for
+        // "Use my location". No Content-Security-Policy yet: GA and AdSense need an allow-list tested first.
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
+        ],
+      },
+      {
         source: "/kids/:path*",
         headers: [{ key: "Netlify-CDN-Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800, durable" }, vary],
       },

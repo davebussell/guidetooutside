@@ -168,7 +168,7 @@ export function TownTable({ towns, regionName, orgs, gardens }: { towns: TownRow
   return (
     <div>
       {/* The table, from tablet width up. */}
-      <div className="hidden md:block -mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
+      <div className="hidden md:block -mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
         <table className="w-full min-w-[880px] border-collapse text-sm">
           <caption className="sr-only">The pre-built towns of {regionName}, compared</caption>
           <thead>

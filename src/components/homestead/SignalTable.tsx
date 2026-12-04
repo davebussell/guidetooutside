@@ -13,7 +13,7 @@ export function SignalTable({ slugs = SERVED_EXAMPLES, rows = SIGNAL_ROWS }: { s
   // The climate table behind exampleTowns holds every town, parked ones included (src/lib/scope.ts): a parked town gets no column.
   const towns = exampleTowns(slugs).filter((t) => countryServed(t.place.countryCode));
   return (
-    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
       <table className="w-full min-w-[640px] border-collapse text-sm">
         <thead>
           <tr className="border-b-2 border-ink text-left">
