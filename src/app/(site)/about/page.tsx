@@ -31,6 +31,11 @@ export default function AboutPage() {
           <a className="underline" href="mailto:hello@guidetooutside.com">hello@guidetooutside.com</a>
           .
         </p>
+        <h2 className="font-display text-2xl font-semibold text-ink pt-2">Who inspires it</h2>
+        <p>
+          {"The guide owes its love of plants to Dr Graham Williamson, the dentist and botanist of southern Africa's deserts. "}
+          <Link className="underline" href="/about/graham-williamson">Read about Graham and his books →</Link>
+        </p>
         <p>
           <Link className="underline" href="/">Find a place →</Link>
         </p>
