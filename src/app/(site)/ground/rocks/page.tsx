@@ -8,12 +8,13 @@ import { FAMILY_ORDER, SOIL_BADGE, phRange } from "@/components/rocks/rock-bits"
 import { StoryBlock } from "@/components/conservation/StoryBlock";
 import { NearbyOrgs } from "@/components/conservation/NearbyOrgs";
 import { OrgsAnywhere } from "@/components/conservation/VisitorOrgs";
+import { HubLd } from "@/components/HubLd";
 
 /** Hourly: the conservation story's invitations open and close by date, and the organisations' articles arrive daily. */
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "The kinds of rock — how each one forms and what it means above ground",
+  title: "Kinds of rock and what each one means for the soil",
   description:
     "A field guide to the rock under North America: granite, limestone, gneiss, basalt, shale and the rest. How each one forms, how to recognise it in the hand, how it weathers, and what it means for the soil, the water and what grows.",
   alternates: { canonical: "/ground/rocks" },
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 export default function RocksIndex() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+      <HubLd path="/ground/rocks" name="Kinds of rock" description={String(metadata.description)} />
       <p className="eyebrow text-moss">Kinds of rock</p>
       <h1 className="font-display mt-2 text-4xl sm:text-5xl font-semibold tracking-tight">Every rock is somewhere in the same loop</h1>
       <p className="mt-3 max-w-2xl text-ink-2">

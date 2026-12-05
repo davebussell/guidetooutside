@@ -7,9 +7,10 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 import { AlmanacTemps, AlmanacTempsLoading } from "@/components/almanac/AlmanacTemps";
 import { almanacAt, dayOfYear } from "@/components/almanac/almanac-data";
 import { regionFromCookie } from "@/lib/region-cookie";
+import { HubLd } from "@/components/HubLd";
 
 export const metadata: Metadata = {
-  title: "Almanac — moon phase, full moon names, sunrise and the season",
+  title: "Almanac: moon phase, full moon names and sunrise",
   description:
     "Today's moon phase and illumination, the next full and new moons with their traditional names, planting by the moon, sunrise and sunset for your area, and the days to the next solstice or equinox.",
   alternates: { canonical: "/almanac" },
@@ -53,6 +54,7 @@ export default async function AlmanacPage({ searchParams }: { searchParams: Prom
   const m = a.moon;
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16">
+      <HubLd path="/almanac" name="Almanac" description={String(metadata.description)} />
       <p className="eyebrow text-moss">Almanac</p>
       <h1 className="font-display mt-2 text-4xl sm:text-5xl font-semibold tracking-tight">Moon, sun and season</h1>
       <p className="mt-4 text-lg text-ink-2 max-w-3xl">

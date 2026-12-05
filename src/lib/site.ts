@@ -17,11 +17,18 @@ export const SHARE_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: SITE
  * image. A page that sets `openGraph` replaces the root one wholesale, so
  * without this the card would lose its picture.
  */
-export function shareCard(title: string, description: string, path?: string): Pick<Metadata, "openGraph" | "twitter"> {
+export function shareCard(title: string, description: string, path?: string, image: { url: string; alt: string } = SHARE_IMAGE): Pick<Metadata, "openGraph" | "twitter"> {
+  const img = { width: 1200, height: 630, ...image };
   return {
-    openGraph: { title, description, ...(path ? { url: path } : {}), images: [SHARE_IMAGE] },
-    twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE.url] },
+    openGraph: { title, description, ...(path ? { url: path } : {}), images: [img] },
+    twitter: { card: "summary_large_image", title, description, images: [img.url] },
   };
+}
+
+/** A town page's own share card, drawn by src/app/og/place/[section]/[slug]/route.tsx. */
+export function placeShareImage(section: "guide" | "gardening" | "fishing" | "foraging", slug: string, label: string) {
+  const what = { guide: "Local guide", gardening: "Gardening", fishing: "Fishing", foraging: "Foraging" }[section];
+  return { url: `/og/place/${section}/${slug}`, alt: `${what} in ${label}: Guide to Outside` };
 }
 
 /** Seed pages for SEO: popular Canadian and US locations. */

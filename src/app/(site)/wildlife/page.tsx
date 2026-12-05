@@ -6,6 +6,7 @@ import { CreatureCard } from "@/components/NatureCard";
 import { LocationSearch } from "@/components/LocationSearch";
 import { ActiveNearYou } from "@/components/here/ActiveNearYou";
 import { SeasonBand } from "@/components/conservation/SeasonBand";
+import { HubLd } from "@/components/HubLd";
 
 /** The month-dependent count ("In October, 83 of them are active") is re-read twice a day. */
 /** Hourly: the season band's invitations open and close by date. */
@@ -52,6 +53,7 @@ export default function WildlifePage() {
   const of = (g: CreatureGroup) => CREATURES.filter((c) => c.group === g);
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+      <HubLd path="/wildlife" name="Field guide" description={String(metadata.description)} />
       <p className="eyebrow text-azure">Species</p>
       <h1 className="font-display mt-1 text-4xl sm:text-5xl font-semibold tracking-tight max-w-3xl">Fish, pollinators, beneficial insects and pests</h1>
       <p className="mt-3 text-lg text-ink-2 max-w-2xl">

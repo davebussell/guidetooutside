@@ -32,6 +32,7 @@ import { DISCLOSURE } from "@/components/conservation/OrgsPanel";
 import { CountrySelect, type CountryGroup } from "@/components/conservation/CountrySelect";
 import { DateChip, InvitationCard, InvitationFeature } from "@/components/conservation/InvitationFeature";
 import { OrgNews } from "@/components/conservation/OrgNews";
+import { HubLd } from "@/components/HubLd";
 
 const TITLE = "Conservation organisations near you";
 const DESCRIPTION =
@@ -293,6 +294,7 @@ export default async function ConservationHub({ searchParams }: { searchParams: 
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+      <HubLd path="/conservation" name="Conservation" description={String(metadata.description)} />
       <p className="eyebrow text-moss">Get involved</p>
       <h1 className="font-display mt-1 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">The people looking after the places in this guide</h1>
       <div className="mt-4 max-w-3xl space-y-3 text-lg leading-relaxed text-ink-2">

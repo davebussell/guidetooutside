@@ -16,12 +16,13 @@ import { ForagingLibrary } from "@/components/foraging/ForagingLibrary";
 import { SeasonBand } from "@/components/conservation/SeasonBand";
 import { FoodPanel } from "@/components/conservation/FoodPanel";
 import { visitorPlace } from "@/lib/conservation/visitor";
+import { HubLd } from "@/components/HubLd";
 
 // A restored client module, typed with the props it takes.
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Foraging — what's ready to pick, how to identify it, and the deadly look-alikes";
+const TITLE = "Foraging: what's ready to pick, and the deadly look-alikes";
 const DESCRIPTION =
   "Wild edibles of Canada and the United States with photographs, seasons, identification and the dangerous doubles to know first, and foraging guides for 100+ towns.";
 
@@ -148,6 +149,7 @@ export default async function ForagingPage() {
   const here = await visitorPlace();
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+      <HubLd path="/foraging" name="Foraging" description={String(metadata.description)} />
       <Hero />
       <Contents />
       <SeasonBand

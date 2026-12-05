@@ -8,6 +8,7 @@ import { ZoneContext } from "@/components/zones/ZoneContext";
 import { abroadBeyondScale, abroadInZone, abroadTitle } from "@/components/zones/zone-places";
 import { RHS_RATINGS, rhsRange, ZONE_SOURCES } from "@/lib/region-context";
 import { continentServed } from "@/lib/scope";
+import { HubLd } from "@/components/HubLd";
 
 /** The town lists, the RHS table and the notes for Europe and Africa show only while that continent is served (src/lib/scope.ts). */
 const EUROPE = continentServed("europe");
@@ -18,11 +19,13 @@ export const metadata: Metadata = {
   title: "Regional guides by hardiness zone",
   description:
     "Gardening, fishing and foraging guides for plant hardiness zones 2 to 11: the official USDA and Natural Resources Canada zones and the cities in each.",
+  alternates: { canonical: "/zones" },
 };
 
 export default function ZonesPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14">
+      <HubLd path="/zones" name="Hardiness zones" description={String(metadata.description)} />
       <p className="eyebrow text-moss">Hardiness zones</p>
       <h1 className="font-display mt-2 text-4xl sm:text-5xl font-semibold tracking-tight">Browse by hardiness zone</h1>
       <p className="mt-4 text-lg text-ink-2 max-w-3xl">
@@ -47,10 +50,10 @@ export default function ZonesPage() {
         <span className="text-moss font-medium whitespace-nowrap">Zone map →</span>
       </Link>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {ZONES.map((z) => (
+        {ZONES.map((z, i) => (
           <Link key={z.zone} href={`/zones/${z.zone}`} className="card overflow-hidden hover:border-moss transition group">
             <div className="relative bg-paper-2/60 border-b border-line/70">
-              <Image src={`/zones/map-${z.zone}.svg`} alt={`Where zone ${z.zone} falls across Canada and the United States`} width={460} height={300} className="w-full h-auto" />
+              <Image src={`/zones/map-${z.zone}.svg`} alt={`Where zone ${z.zone} falls across Canada and the United States`} width={460} height={300} priority={i < 3} className="w-full h-auto" />
             </div>
             <div className="p-6">
               <div className="flex items-baseline justify-between">

@@ -6,7 +6,7 @@ import { RecipeCard } from "@/components/garden/CropCard";
 import { FoodPanel } from "@/components/conservation/FoodPanel";
 
 export const metadata: Metadata = {
-  title: "Preserving recipes — tested canning, pickling, fermenting, freezing and drying recipes for the garden",
+  title: "Tested canning, pickling and preserving recipes",
   description: `${RECIPES.length} tested home-preserving recipes with exact processing times, headspace and altitude adjustments, organised by crop: tomatoes, cucumbers, beans, beets, apples, berries, peppers, squash, herbs and more.`,
   alternates: { canonical: "/gardening/recipes" },
 };

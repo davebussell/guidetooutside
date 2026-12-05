@@ -5,8 +5,9 @@ import { shareCard } from "@/lib/site";
 import { SERVED_ECOREGIONS as ECOREGIONS } from "@/lib/ecoregions";
 import { DAY_PHASES, type DayPhase } from "@/data/day-stories";
 import { PlaceFinder } from "@/components/PlaceFinder";
+import { HubLd } from "@/components/HubLd";
 
-const title = "The day — where the sun is, and where everything else is because of it";
+const title = "The day: where the sun is, and what that moves";
 const description =
   "Eight phases of the day worked out from the sun's real position at your location: what the light is doing, what it means up close and across the whole landscape, and where the fish, the pollinators and the pests are in each one.";
 
@@ -80,6 +81,7 @@ function DayIndexSkeleton() {
 export default function DayPage() {
   return (
     <>
+      <HubLd path="/the-day" name="The day" description={String(metadata.description)} />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
         <Suspense fallback={<DayIndexSkeleton />}>
           <DayIndex />

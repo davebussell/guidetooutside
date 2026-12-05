@@ -9,7 +9,8 @@ import { floraEvidence } from "@/lib/local-flora";
 import { checkLimit, metaOf, stampProps } from "@/lib/records";
 import { placeRobots, redirectToCanonicalPlace } from "@/lib/seo/indexing";
 import { resolvePlace, type PlaceParams, type PlaceSearch } from "@/lib/place-route";
-import { shareCard } from "@/lib/site";
+import { breadcrumbLd, jsonLd } from "@/lib/learn/ld";
+import { placeShareImage, shareCard } from "@/lib/site";
 import { regionOf as classifyEcoregion } from "@/lib/region";
 import { GuideLoader } from "@/components/GuideLoader";
 import { Freshness } from "@/components/Freshness";
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<PlaceParams
   if (!place) return { title: "Location not found" };
   const title = `Gardening, fishing & foraging in ${place.label}`;
   const description = `This week's local guide for ${place.label}: hardiness zone, frost dates, ecological region, what to plant, what's biting, and what's in season to forage.`;
-  return { title, description, alternates: { canonical: `/guide/${place.slug}` }, ...placeRobots("guide", place.slug), ...shareCard(title, description, `/guide/${place.slug}`) };
+  return { title, description, alternates: { canonical: `/guide/${place.slug}` }, ...placeRobots("guide", place.slug), ...shareCard(title, description, `/guide/${place.slug}`, placeShareImage("guide", place.slug, place.label)) };
 }
 
 /** The overview of a place: what kind of place it is, this month, today, this week's guide, the sky, the forces, and what is about. */
@@ -58,6 +59,7 @@ export default async function GuidePage({ params }: { params: Promise<PlaceParam
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([breadcrumbLd([["Home", "/"], [place.label, `/guide/${place.slug}`]])]) }} />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
         <PlaceHero data={data} />
         <GuideHeader place={place} current="overview" timeZone={data.forecast.timezone} />

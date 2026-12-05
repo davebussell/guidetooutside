@@ -11,6 +11,8 @@ import type { NextConfig } from "next";
 const PLACE_SECTIONS = ["guide", "gardening", "fishing", "foraging", "ground", "homesteading", "resources", "the-day"];
 
 const nextConfig: NextConfig = {
+  // The share-card route reads its fonts and the brand mark from disk at run time (src/app/og/place/[section]/[slug]/route.tsx).
+  outputFileTracingIncludes: { "/og/place/[section]/[slug]": ["./src/app/og/fonts/*.woff", "./public/brand/birds-line.svg"] },
   async headers() {
     const vary = { key: "Netlify-Vary", value: "cookie=gto_place" };
     return [
@@ -19,7 +21,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Netlify-CDN-Cache-Control", value: "public, s-maxage=900, stale-while-revalidate=86400, durable" }, vary],
       },
       {
-        source: `/((?!api/|_next/|kids/|guide$|(?:${PLACE_SECTIONS.join("|")})/).*)`,
+        source: `/((?!api/|_next/|og/|kids/|guide$|(?:${PLACE_SECTIONS.join("|")})/).*)`,
         headers: [{ key: "Netlify-CDN-Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=604800, durable" }, vary],
       },
       {
