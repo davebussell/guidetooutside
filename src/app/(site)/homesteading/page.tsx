@@ -16,6 +16,7 @@ import { BreedList, TopicCard } from "@/components/homestead/Blocks";
 import { SignalTable } from "@/components/homestead/SignalTable";
 import { SeasonBand } from "@/components/conservation/SeasonBand";
 import { FoodPanel } from "@/components/conservation/FoodPanel";
+import { IndependentShelf } from "@/components/IndependentShelf";
 
 /** The season band's invitations open and close by date. */
 export const revalidate = 3600;
@@ -234,6 +235,7 @@ export default function HomesteadingPage() {
       </div>
 
       <NoteCTA className="mt-16" title="The Weekly Field Note" body="One email a week for your area, sent Sunday evening. Unsubscribe at any time." source="topic-homesteading" />
+      <IndependentShelf topic="homesteading" className="mt-16" />
     </div>
   );
 }

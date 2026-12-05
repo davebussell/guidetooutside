@@ -28,6 +28,13 @@
   status = 301
   force = true
 
+# An old /learn/ecology address still in Google's crawl list (404 on 25 November 2026): the ecology now lives under /regions.
+[[redirects]]
+  from = "/learn/*"
+  to = "/regions"
+  status = 301
+  force = true
+
 # Youth programmes went with the kids content to Pecker & Jay (Nov 2026).
 [[redirects]]
   from = "/conservation/roots-and-shoots*"

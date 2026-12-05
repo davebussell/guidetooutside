@@ -11,6 +11,7 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 import { SeasonBand } from "@/components/conservation/SeasonBand";
 import { FoodPanel } from "@/components/conservation/FoodPanel";
 import { HubLd } from "@/components/HubLd";
+import { IndependentShelf } from "@/components/IndependentShelf";
 
 /** The season band's invitations open and close by date. */
 export const revalidate = 3600;
@@ -185,6 +186,7 @@ export default function FishingPage() {
         <PlaceFinder title="Fishing guides by place" section="fishing" accent="text-azure" />
       </div>
 
+      <IndependentShelf topic="fishing" className="mt-16" />
       <section className="mt-16 card p-8 grid gap-6 md:grid-cols-[1.3fr_1fr] items-center bg-moss text-paper border-moss min-w-0 [&>*]:min-w-0">
         <div>
           <h2 className="font-display text-2xl font-semibold">The Weekly Field Note</h2>

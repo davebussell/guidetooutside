@@ -17,6 +17,7 @@ import { PutItUpSection } from "@/components/crops/PutItUpSection";
 import { SeasonBand } from "@/components/conservation/SeasonBand";
 import { FoodPanel } from "@/components/conservation/FoodPanel";
 import { HubLd } from "@/components/HubLd";
+import { IndependentShelf } from "@/components/IndependentShelf";
 
 /** The month's crops and recipes follow the calendar. */
 export const revalidate = 3600;
@@ -282,6 +283,7 @@ export default function GardeningPage() {
       <div className="mt-20">
         <PlaceFinder title="Gardening guides by place" section="gardening" />
       </div>
+      <IndependentShelf topic="gardening" className="mt-16" />
       <section className="mt-16 card p-8 grid gap-6 md:grid-cols-[1.3fr_1fr] items-center bg-moss text-paper border-moss min-w-0 [&>*]:min-w-0">
         <div>
           <h2 className="font-display text-2xl font-semibold">The Weekly Field Note</h2>

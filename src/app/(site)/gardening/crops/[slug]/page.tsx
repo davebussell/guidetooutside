@@ -14,6 +14,7 @@ import { LocationSearch } from "@/components/LocationSearch";
 import { CropFaqs } from "@/components/crops/CropFaqs";
 import { faqLd } from "@/components/crops/FaqList";
 import { SourcesBox } from "@/components/crops/SourcesBox";
+import { IndependentShelf } from "@/components/IndependentShelf";
 
 type Params = { slug: string };
 
@@ -301,6 +302,7 @@ export default async function CropPage({ params }: { params: Promise<Params> }) 
           note="Harvest months are typical for zones 4–6 and shift by weeks north and south. Storage figures assume ideal conditions; without a cold store, expect the shorter end of each range."
         />
       </div>
+      <IndependentShelf topic="gardening" slug={crop.slug} className="mt-16" />
     </div>
   );
 }
