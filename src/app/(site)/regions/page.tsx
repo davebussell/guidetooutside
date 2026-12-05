@@ -11,11 +11,15 @@ const TITLE = "Ecological regions of Canada and the United States";
 const DESCRIPTION =
   "Gardening, fishing and foraging by ecological region — from the Pacific Maritime rainforest and the Great Lakes to the Prairies, the Appalachian Highlands, the Gulf Coast and the deserts. Each region is a guide: its towns compared on zone, frost, rain and water, what the whole region shares, and the year across it. Find yours by town or postal code.";
 
+/** The search-result snippet: the description above runs past the ~160 characters a result shows. */
+const META_DESCRIPTION =
+  "Gardening, fishing and foraging by ecological region, from the Pacific rainforest and the Great Lakes to the Prairies: each region's towns compared.";
+
 export const metadata: Metadata = {
   title: TITLE,
-  description: DESCRIPTION,
+  description: META_DESCRIPTION,
   alternates: { canonical: "/regions" },
-  ...shareCard(TITLE, DESCRIPTION, "/regions"),
+  ...shareCard(TITLE, META_DESCRIPTION, "/regions"),
 };
 
 function jsonLd() {

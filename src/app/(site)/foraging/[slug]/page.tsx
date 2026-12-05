@@ -4,7 +4,7 @@ import { placeFromSlug } from "@/lib/geocode";
 import { ALL_SPECIES, getSpecies } from "@/lib/species";
 import { placeRobots, redirectToCanonicalPlace } from "@/lib/seo/indexing";
 import { resolvePlace, type PlaceParams, type PlaceSearch } from "@/lib/place-route";
-import { shareCard } from "@/lib/site";
+import { placeShareImage, shareCard } from "@/lib/site";
 import { PlaceTopicPage } from "@/components/PlaceTopicPage";
 import * as SpeciesModule from "@/components/species/SpeciesPage";
 import { OrgsAnywhere } from "@/components/conservation/VisitorOrgs";
@@ -46,9 +46,9 @@ export async function generateMetadata({ params }: { params: Promise<PlaceParams
   if (PARKED_SPECIES.has(slug)) return {};
   const place = await placeFromSlug(slug);
   if (!place) return { title: "Location not found" };
-  const title = `Foraging in ${place.label}`;
+  const title = `Foraging in ${place.label}: what's in season now`;
   const description = `What's ready to forage in ${place.name} right now: wild edibles in season with photographs, where they grow, how to identify them and the dangerous look-alikes to know first.`;
-  const share = shareCard(title, description, `/foraging/${place.slug}`);
+  const share = shareCard(title, description, `/foraging/${place.slug}`, placeShareImage("foraging", place.slug, place.label));
   return { title, description, alternates: { canonical: `/foraging/${place.slug}` }, ...placeRobots("foraging", place.slug), ...share, openGraph: { ...share.openGraph, type: "article" } };
 }
 

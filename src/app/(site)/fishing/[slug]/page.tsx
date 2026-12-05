@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { placeFromSlug } from "@/lib/geocode";
 import { placeRobots, redirectToCanonicalPlace } from "@/lib/seo/indexing";
 import { resolvePlace, type PlaceParams, type PlaceSearch } from "@/lib/place-route";
-import { shareCard } from "@/lib/site";
+import { placeShareImage, shareCard } from "@/lib/site";
 import { PlaceTopicPage } from "@/components/PlaceTopicPage";
 
 /**
@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<PlaceParams
   const { slug } = await params;
   const place = await placeFromSlug(slug);
   if (!place) return { title: "Location not found" };
-  const title = `Fishing in ${place.label}`;
+  const title = `Fishing in ${place.label}: what's biting this week`;
   const description = `What's biting in ${place.name} this week: the species that are active and where they hold, the best windows by sun and moon, nearby waters, and the official regulations.`;
-  const share = shareCard(title, description, `/fishing/${place.slug}`);
+  const share = shareCard(title, description, `/fishing/${place.slug}`, placeShareImage("fishing", place.slug, place.label));
   return { title, description, alternates: { canonical: `/fishing/${place.slug}` }, ...placeRobots("fishing", place.slug), ...share, openGraph: { ...share.openGraph, type: "article" } };
 }
 

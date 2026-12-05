@@ -16,11 +16,12 @@ import { RegionNote } from "@/components/here/RegionNote";
 import { PutItUpSection } from "@/components/crops/PutItUpSection";
 import { SeasonBand } from "@/components/conservation/SeasonBand";
 import { FoodPanel } from "@/components/conservation/FoodPanel";
+import { HubLd } from "@/components/HubLd";
 
 /** The month's crops and recipes follow the calendar. */
 export const revalidate = 3600;
 
-const TITLE = "Gardening — your garden year: what to pick, put up, plant and plan this week";
+const TITLE = "Gardening by your frost dates: pick, plant, put up";
 const DESCRIPTION = `Gardening guides for ${Math.floor(KNOWN_PLACES.length / 10) * 10}+ towns across Canada and the United States built on each town's own frost dates: where the garden year is right now, tonight's frost call bed by bed, what's coming out of the garden, how to can, freeze, dry and store it, which seeds to save, and what to sow when spring comes.`;
 
 export const metadata: Metadata = {
@@ -87,6 +88,7 @@ export default function GardeningPage() {
   const hero = cropImage("tomato");
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+      <HubLd path="/gardening" name="Gardening" description={String(metadata.description)} />
       <section className="card overflow-hidden">
         <div className="grid lg:grid-cols-[1.05fr_1fr] lg:items-stretch">
           <div className="min-w-0 p-5 sm:p-8 lg:p-10">

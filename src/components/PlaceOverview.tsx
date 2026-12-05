@@ -155,7 +155,8 @@ export function PlaceSetting({ data }: { data: LocalData }) {
 function Card({ href, img, eyebrow, title, items, extra, more }: { href: string; img: { src: string; alt: string } | null; eyebrow: string; title: string; items: string[]; extra?: string | null; more: string }) {
   return (
     <article className="group flex flex-col">
-      <Link href={href} className="relative block aspect-[4/3] overflow-hidden rounded-card bg-paper-2">
+      {/* The picture repeats the title's link: out of the tab order and hidden from screen readers, so a card without a photo leaves no unnamed link (axe link-name, 2026-12-04). */}
+      <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/3] overflow-hidden rounded-card bg-paper-2">
         {img && <Image src={img.src} alt={img.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition duration-[900ms] ease-settle motion-safe:group-hover:scale-[1.03]" />}
       </Link>
       <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-2">{eyebrow}</p>

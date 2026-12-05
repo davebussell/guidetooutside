@@ -10,11 +10,12 @@ import { PlaceFinder } from "@/components/PlaceFinder";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { SeasonBand } from "@/components/conservation/SeasonBand";
 import { FoodPanel } from "@/components/conservation/FoodPanel";
+import { HubLd } from "@/components/HubLd";
 
 /** The season band's invitations open and close by date. */
 export const revalidate = 3600;
 
-const TITLE = "Fishing — what's biting near you, where the fish are, and how to tell them apart";
+const TITLE = "Fishing: what's biting and how to tell the fish apart";
 const DESCRIPTION = `Fishing guides for ${Math.floor(KNOWN_PLACES.length / 10) * 10}+ towns across Canada and the United States, the freshwater and inshore fish from walleye and brook trout to striped bass and redfish with size, range and records.`;
 
 export const metadata: Metadata = {
@@ -53,6 +54,7 @@ export default function FishingPage() {
   const photo = creatureImage("brook-trout");
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
+      <HubLd path="/fishing" name="Fishing" description={String(metadata.description)} />
       <section className="card overflow-hidden">
         <div className="grid lg:grid-cols-[1.05fr_1fr] lg:items-stretch">
           <div className="min-w-0 p-5 sm:p-8 lg:p-10">

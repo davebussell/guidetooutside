@@ -4,7 +4,7 @@ import { placeFromSlug } from "@/lib/geocode";
 import { getLocalData } from "@/lib/local-data";
 import { placeRobots, redirectToCanonicalPlace } from "@/lib/seo/indexing";
 import { resolvePlace, type PlaceParams, type PlaceSearch } from "@/lib/place-route";
-import { shareCard } from "@/lib/site";
+import { placeShareImage, shareCard } from "@/lib/site";
 import { PlaceTopicPage } from "@/components/PlaceTopicPage";
 
 /**
@@ -24,9 +24,9 @@ export async function generateMetadata({ params }: { params: Promise<PlaceParams
   // Where the zone is an official map's, it leads the title.
   const c = (await getLocalData(place).catch(() => null))?.climate;
   const official = c && (c.zoneSource === "usda-2023" || c.zoneSource === "nrcan");
-  const title = official ? `Gardening in ${place.label} — zone ${c.zone}, frost dates and this week in the garden` : `Gardening in ${place.label}`;
+  const title = official ? `Gardening in ${place.label}: zone ${c.zone} and frost dates` : `Gardening in ${place.label}`;
   const description = `${official ? `${place.name} is in hardiness zone ${c.zone}. ` : ""}This week in the garden in ${place.name}: where the garden year is, hardiness zone and frost dates, tonight's frost call bed by bed, what's ready to pick, how to store and put it up, and what to sow when the season comes.`;
-  const share = shareCard(title, description, `/gardening/${place.slug}`);
+  const share = shareCard(title, description, `/gardening/${place.slug}`, placeShareImage("gardening", place.slug, place.label));
   return { title, description, alternates: { canonical: `/gardening/${place.slug}` }, ...placeRobots("gardening", place.slug), ...share, openGraph: { ...share.openGraph, type: "article" } };
 }
 
