@@ -8,6 +8,7 @@ import { SERVED_ECOREGIONS as ECOREGIONS } from "@/lib/ecoregions";
 import { SPECIES, speciesNow } from "@/lib/species";
 import { PRESENCE_BOX_KM } from "@/lib/plant-presence-info";
 import { CREATURES, FISH, GARDEN_LIFE, creaturesNow } from "@/lib/nature";
+import { WilliamsonBooks } from "@/components/WilliamsonBooks";
 
 /*
  * The homepage's seasonal strips: wild foods in season, fish active this
@@ -293,3 +294,30 @@ export function WildlifeNow({ kind, month, limit = 3 }: { kind: "fish" | "garden
   );
 }
 
+
+/** Dr Graham Williamson's books in print, and the creator's essay on why he inspires the guide (/about/graham-williamson). */
+export function WilliamsonStrip() {
+  return (
+    <section>
+      <StripHead
+        eyebrow="The botanist behind this guide"
+        tone="text-moss"
+        title="Graham Williamson's books"
+        intro="A dentist by trade and a botanist by nature, Dr Graham Williamson spent his life finding, drawing and naming the plants of southern Africa's deserts. He is the inspiration for this guide, and his two great desert books are still in print."
+        more={{ href: "/about/graham-williamson", label: "Read about Graham →" }}
+      />
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_2fr] lg:items-start">
+        <Link href="/about/graham-williamson" className="card group p-6 sm:p-7 transition hover:border-moss">
+          <p className="eyebrow text-moss">Essay</p>
+          <p className="font-display mt-2 text-2xl font-semibold leading-tight group-hover:text-moss">A succulent at six, sixty new species, two deserts</p>
+          <p className="mt-3 text-sm leading-relaxed text-ink-2">
+            Born in Harare in 1932, Graham practised dentistry for thirty years and still described more than sixty new plant species and subspecies, worked with Sir
+            David Attenborough, and wrote the books on the Richtersveld and Namibia&apos;s forbidden Sperrgebiet. Why his love of plants runs through this site.
+          </p>
+          <p className="mt-4 text-sm font-medium text-moss">Read the essay →</p>
+        </Link>
+        <WilliamsonBooks inPrintOnly />
+      </div>
+    </section>
+  );
+}

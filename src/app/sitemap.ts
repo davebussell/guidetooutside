@@ -50,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/ground/rocks", "yearly", 0.7),
     ...many("/ground/rocks", REF.rocks, "yearly", 0.6),
     page("/about", "yearly", 0.4),
+    page("/about/graham-williamson", "yearly", 0.6, new Date("2026-12-04T12:00:00.000Z")),
     page("/privacy", "yearly", 0.2),
     ...reference([
       "/gardening",

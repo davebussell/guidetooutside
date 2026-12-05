@@ -5,7 +5,7 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 import { AtmospherePhase } from "@/components/AtmospherePhase";
 import { TrailheadCard } from "@/components/TrailheadCard";
 import { Atmosphere } from "@/components/home/Atmosphere";
-import { SeasonNow, WildlifeNow } from "@/components/home/HomeSections";
+import { SeasonNow, WildlifeNow, WilliamsonStrip } from "@/components/home/HomeSections";
 import { SeasonBand } from "@/components/conservation/SeasonBand";
 import { SERVED_ECOREGIONS as ECOREGIONS } from "@/lib/ecoregions";
 import { SELECTED_PLACES, SITE } from "@/lib/site";
@@ -178,6 +178,10 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 mt-24">
         <WildlifeNow kind="garden" month={month} limit={3} />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 mt-24">
+        <WilliamsonStrip />
       </section>
 
       <section id="locations" className="mx-auto max-w-6xl px-4 sm:px-6 mt-24">
