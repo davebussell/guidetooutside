@@ -5,6 +5,7 @@ import { LocationSearch } from "@/components/LocationSearch";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PlaceFinder } from "@/components/PlaceFinder";
 import { YourPlaceBanner } from "@/components/here/YourPlaceBanner";
+import { IndependentShelf } from "@/components/IndependentShelf";
 
 export const metadata: Metadata = {
   title: "The ground by location — surface deposits, bedrock, soil and watersheds",
@@ -139,6 +140,7 @@ export default function GroundIndex() {
         <PlaceFinder section="ground" accent="text-bark" />
       </div>
 
+      <IndependentShelf topic="ground" className="mt-16" />
       <section className="mt-16 card p-8 grid gap-6 md:grid-cols-[1.3fr_1fr] items-center bg-moss text-paper border-moss min-w-0 [&>*]:min-w-0">
         <div>
           <h2 className="font-display text-2xl font-semibold">The Weekly Field Note</h2>
