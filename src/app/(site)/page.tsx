@@ -92,6 +92,24 @@ export default function Home() {
         ))}
       </section>
 
+      {/* Sister-site promo: the family tree builder at whatwediditfor.com, in beta signup until it launches. */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 mt-5">
+        <a
+          href="https://whatwediditfor.com/?ref=guidetooutside"
+          className="card p-6 lg:p-7 grid gap-4 md:grid-cols-[1fr_auto] items-center hover:border-moss transition"
+        >
+          <div>
+            <p className="eyebrow text-moss">New from our family of sites · Beta</p>
+            <p className="font-display mt-2 text-2xl font-semibold">Grow your family tree, then link it into a family forest</p>
+            <p className="mt-2 text-ink-2 leading-relaxed">
+              Build your family tree at whatwediditfor.com and link it with relatives&rsquo; trees to map the whole family. Join the beta now:
+              testers who share feedback get free access when it launches.
+            </p>
+          </div>
+          <span className="text-sm font-medium text-moss whitespace-nowrap">Join the beta →</span>
+        </a>
+      </section>
+
       {/* Things a family can do this season with the organisations in the library: the widest-reaching ones on the
           cached page, redrawn in the browser for the visitor's remembered town. */}
       <div className="mx-auto max-w-6xl px-4 sm:px-6 mt-24">
