@@ -92,21 +92,21 @@ export default function Home() {
         ))}
       </section>
 
-      {/* Sister-site promo: the family tree builder at whatwediditfor.com, in beta signup until it launches. */}
+      {/* Sister-site promo: the family tree builder at whatwediditfor.com, free to build, with paid family research. */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 mt-5">
         <a
           href="https://whatwediditfor.com/?ref=guidetooutside"
           className="card p-6 lg:p-7 grid gap-4 md:grid-cols-[1fr_auto] items-center hover:border-moss transition"
         >
           <div>
-            <p className="eyebrow text-moss">New from our family of sites · Beta</p>
-            <p className="font-display mt-2 text-2xl font-semibold">Grow your family tree, then link it into a family forest</p>
+            <p className="eyebrow text-moss">New from our family of sites</p>
+            <p className="font-display mt-2 text-2xl font-semibold">Link your family tree</p>
             <p className="mt-2 text-ink-2 leading-relaxed">
-              Build your family tree at whatwediditfor.com and link it with relatives&rsquo; trees to map the whole family. Join the beta now:
-              testers who share feedback get free access when it launches.
+              Build your family tree for free at whatwediditfor.com with a ready-made template and AI prompt, or have your family researched
+              for you. Trees that connect are linked for free.
             </p>
           </div>
-          <span className="text-sm font-medium text-moss whitespace-nowrap">Join the beta →</span>
+          <span className="text-sm font-medium text-moss whitespace-nowrap">Start your tree →</span>
         </a>
       </section>
 
