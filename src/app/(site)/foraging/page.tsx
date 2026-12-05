@@ -17,6 +17,7 @@ import { SeasonBand } from "@/components/conservation/SeasonBand";
 import { FoodPanel } from "@/components/conservation/FoodPanel";
 import { visitorPlace } from "@/lib/conservation/visitor";
 import { HubLd } from "@/components/HubLd";
+import { IndependentShelf } from "@/components/IndependentShelf";
 
 // A restored client module, typed with the props it takes.
 
@@ -218,6 +219,7 @@ export default async function ForagingPage() {
       <div className="mt-20">
         <PlaceFinder title="Foraging guides by place" section="foraging" accent="text-moss" />
       </div>
+      <IndependentShelf topic="foraging" className="mt-16" />
       <section className="mt-16 card p-8 grid gap-6 md:grid-cols-[1.3fr_1fr] items-center bg-moss text-paper border-moss min-w-0 [&>*]:min-w-0">
         <div>
           <h2 className="font-display text-2xl font-semibold">The Weekly Field Note</h2>

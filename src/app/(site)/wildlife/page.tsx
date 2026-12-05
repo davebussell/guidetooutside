@@ -7,6 +7,7 @@ import { LocationSearch } from "@/components/LocationSearch";
 import { ActiveNearYou } from "@/components/here/ActiveNearYou";
 import { SeasonBand } from "@/components/conservation/SeasonBand";
 import { HubLd } from "@/components/HubLd";
+import { IndependentShelf } from "@/components/IndependentShelf";
 
 /** The month-dependent count ("In October, 83 of them are active") is re-read twice a day. */
 /** Hourly: the season band's invitations open and close by date. */
@@ -121,6 +122,7 @@ export default function WildlifePage() {
           </Link>
         </div>
       </section>
+      <IndependentShelf topic="wildlife" className="mt-16" />
     </div>
   );
 }

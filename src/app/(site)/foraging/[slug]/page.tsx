@@ -11,6 +11,7 @@ import { OrgsAnywhere } from "@/components/conservation/VisitorOrgs";
 import { NearbyOrgs } from "@/components/conservation/NearbyOrgs";
 import { StoryBlock } from "@/components/conservation/StoryBlock";
 import { FoodPanel } from "@/components/conservation/FoodPanel";
+import { IndependentShelf } from "@/components/IndependentShelf";
 
 const { SpeciesPage } = SpeciesModule;
 /** Fruit, berries and nuts: the food band leads with the fruit-picking and fruit-tree groups. */
@@ -86,6 +87,7 @@ export default async function ForagingSlugPage({ params }: { params: Promise<Pla
             />
             {/* Foraging codes and gleaning; for fruit, the fruit-picking and fruit-tree groups first. */}
             <FoodPanel place={null} nearby section="foraging" fruit={fruit} className="mt-10" />
+            <IndependentShelf topic="foraging" slug={slug} className="mt-10" />
           </>
         }
       />

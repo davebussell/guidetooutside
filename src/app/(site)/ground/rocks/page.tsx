@@ -9,6 +9,7 @@ import { StoryBlock } from "@/components/conservation/StoryBlock";
 import { NearbyOrgs } from "@/components/conservation/NearbyOrgs";
 import { OrgsAnywhere } from "@/components/conservation/VisitorOrgs";
 import { HubLd } from "@/components/HubLd";
+import { IndependentShelf } from "@/components/IndependentShelf";
 
 /** Hourly: the conservation story's invitations open and close by date, and the organisations' articles arrive daily. */
 export const revalidate = 3600;
@@ -99,6 +100,7 @@ export default function RocksIndex() {
           <LocationSearch />
         </div>
       </section>
+      <IndependentShelf topic="ground" slug="rocks" className="mt-16" />
     </div>
   );
 }
