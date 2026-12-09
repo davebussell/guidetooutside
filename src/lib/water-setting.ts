@@ -424,6 +424,14 @@ export const seaRunBlockedAt = (lat: number, lon: number): boolean => SEA_RUN_BL
 /** The trout waters whose circle holds the place. */
 export const troutWatersAt = (lat: number, lon: number): TroutWater[] => TROUT_WATERS.filter((t) => dist(lat, lon, t.near.lat, t.near.lon) <= t.near.km);
 
+/** A trout-water row as a page receives it: everything but the server-side name pattern (see WaterSetting.troutWaters). */
+export type TroutWaterInfo = Omit<TroutWater, "names">;
+const troutWaterInfo = (t: TroutWater): TroutWaterInfo => {
+  const info: Partial<TroutWater> = { ...t };
+  delete info.names;
+  return info as TroutWaterInfo;
+};
+
 /**
  * A fish's habitats at a place (Day 4 audit): "trout water" only for a trout that a TROUT_WATERS row names; and a trout a
  * row names in the river but not in the ponds, in a climate too warm for trout streams, is the river's fish here (Boise's
@@ -486,8 +494,12 @@ export type WaterSetting = {
   inlandSea?: InlandSea | null;
   /** Above a dam that cut the sea-run fish off (SEA_RUN_BLOCKED, Day 5 audit); absent on settings stored before 14 November 2026. */
   seaRunBlocked?: boolean;
-  /** The agencies' trout waters at the town (TROUT_WATERS); absent on settings stored before 13 November 2026. */
-  troutWaters?: TroutWater[];
+  /**
+   * The agencies' trout waters at the town (TROUT_WATERS); absent on settings stored before 13 November 2026. Without
+   * the `names` pattern: a setting is handed to client components, which take plain objects only, and a RegExp there
+   * made every Boise and Albuquerque page answer 500 (9 December 2026).
+   */
+  troutWaters?: TroutWaterInfo[];
   habitats: Habitat[];
   groups: WaterGroup[];
 };
@@ -812,7 +824,7 @@ export function waterSetting(lat: number, lon: number, waters: WaterBody[], clim
   if (streams.length && coldStreams) h.add("cold-stream");
   // Or an agency's trout water, where its page says so (TROUT_WATERS, Day 4 audit): the Boise River, Albuquerque's drains
   // and ponds. The row stands whether or not the map look-up answered.
-  const troutWaters = troutWatersAt(lat, lon);
+  const troutWaters = troutWatersAt(lat, lon).map(troutWaterInfo);
   if (troutWaters.length) h.add("trout-river");
   if (troutWaters.some((t) => t.still.length)) {
     h.add("lake");
