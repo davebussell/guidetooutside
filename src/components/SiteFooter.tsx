@@ -22,12 +22,15 @@ const FOOTER_EXTRA: Record<string, { href: string; label: string }[]> = {
 };
 
 function footerLinks(m: NavMenu): { href: string; label: string }[] {
-  return [
+  const all = [
     { href: navHref(m.lead.href, null), label: m.lead.label },
     ...(m.homeLabel ? [{ href: navHref(m.href, null), label: m.homeLabel }] : []),
     ...m.sections.flatMap((s) => s.links.map((l) => ({ href: navHref(l.href, null), label: l.label }))),
     ...(FOOTER_EXTRA[m.id] ?? []),
   ];
+  // A menu's lead can also sit in one of its sections ("The ground under you" in The land): list it once.
+  const seen = new Set<string>();
+  return all.filter((l) => (seen.has(l.href) ? false : (seen.add(l.href), true)));
 }
 
 const SITE_LINKS = [{ href: "/how-it-works", label: "How it works" }, ...NAV_SECONDARY, { href: "/privacy", label: "Privacy" }];

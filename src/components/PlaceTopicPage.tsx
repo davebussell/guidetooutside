@@ -305,6 +305,7 @@ export async function PlaceTopicPage({
                 regionSlug={eco.slug}
                 zone={data.climate?.zoneNumber}
                 coast={coast}
+                timeZone={data.forecast.timezone}
               />
             </Suspense>
           </div>

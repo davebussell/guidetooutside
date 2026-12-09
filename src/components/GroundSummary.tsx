@@ -26,6 +26,7 @@ import { FieldLoader } from "./FieldLoader";
 export async function GroundSummary({
   place,
   section,
+  timeZone,
 }: {
   place: Place;
   section: TopicSection;
@@ -141,7 +142,7 @@ export async function GroundSummary({
             ? gate.retryAfterSeconds
             : 0
         }
-        timeZone={undefined}
+        timeZone={timeZone}
         {...stampProps(metaOf(record))}
       />
     </div>

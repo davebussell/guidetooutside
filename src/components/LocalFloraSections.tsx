@@ -89,6 +89,7 @@ export async function LocalFloraSections({
   regionSlug,
   zone,
   coast,
+  timeZone,
 }: {
   place: Place;
   month: number;
@@ -96,6 +97,8 @@ export async function LocalFloraSections({
   zone?: number;
   /** False for a place with no sea within reach. */
   coast?: boolean;
+  /** The place's IANA zone, so the freshness stamp reads the same on the server and in the browser. */
+  timeZone?: string;
 }) {
   // Stored per place and month: a September list for Wakefield is written once
   // and then simply read, which is why the second visitor waits for nothing.
@@ -191,7 +194,7 @@ export async function LocalFloraSections({
                 ? gate.retryAfterSeconds
                 : 0
             }
-            timeZone={undefined}
+            timeZone={timeZone}
             {...stampProps(metaOf(record))}
           />
         )}
