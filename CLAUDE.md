@@ -1,6 +1,10 @@
 @AGENTS.md
 
 ## Deploy log
+- 2026-12-15: added /llms.txt (deploy `6b21d77fa8a03c24763499b0`, Git, main, commit d498b54). `public/llms.txt` is a
+  hand-written map of the site for AI assistants (llmstxt.org): 49 links to public, indexable pages, descriptions from
+  each page's own title and meta description. Update it when a section or hub page is added or renamed. Checked live:
+  /llms.txt 200 text/plain, bytes equal the committed file, every link 200 with no redirect and no noindex.
 - 2026-12-09, commit c9817fe, deploy `6b19a623121df50e2e04cc41` (Git, main): fixes React hydration error #418 on fishing
   and guide pages. The ground and local-flora freshness stamps were rendered with `timeZone` undefined, so the server (UTC)
   and a visitor's browser printed different times. `GroundSummary` and `LocalFloraSections` now pass the place's IANA zone
