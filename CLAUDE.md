@@ -1,6 +1,7 @@
 @AGENTS.md
 
 ## Deploy log
+- 2026-12-22: Git deploy from `a079408` (Dave's yes in chat 2026-12-22, separate checker; checked live at 375 and 1280): /gardening uses the server's date for its first render, so React #418 is gone (no console errors live).
 - 2026-12-16: independent shelf live, Git deploy `6b220634ed700a9b2e4114e2` from `43e300c`; /learn/* 301 to /regions. Checked live at 375 and 1280: /foraging, /ground/rocks, /wildlife pass. /gardening logs React #418 (hydration text mismatch) on this deploy and on the one before it (`6b21d77fa8a03c24763499b0`): not caused by the shelf, still to fix.
 - 2026-12-15: independent shelf (PR #6, built 2026-12-04, Dave's OK to ship waiting work on 2026-12-15): see "Search visibility log" below.
 - 2026-12-15: added /llms.txt (deploy `6b21d77fa8a03c24763499b0`, Git, main, commit d498b54). `public/llms.txt` is a
