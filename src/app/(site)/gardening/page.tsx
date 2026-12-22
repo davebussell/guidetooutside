@@ -158,7 +158,7 @@ export default function GardeningPage() {
         <h2 className="font-display mt-1 text-3xl sm:text-4xl font-semibold tracking-tight">Your garden through the year</h2>
         <div className="mt-6 grid gap-10">
           <div id="frost" className="scroll-mt-24 grid gap-5">
-            <YourGardenYear />
+            <YourGardenYear day={new Date().toISOString().slice(0, 10)} />
             <FrostWatchHere />
           </div>
           <PutItUpSection month={month} />

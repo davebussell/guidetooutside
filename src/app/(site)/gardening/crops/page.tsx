@@ -52,7 +52,7 @@ export default function CropsPage() {
         {CROPS.length} crops, each with signs of ripeness, frost tolerance, storage conditions and life, preserving methods, and whether its seed is worth saving.
       </p>
       <div className="mt-8 grid gap-5">
-        <YourGardenYear compact />
+        <YourGardenYear compact day={new Date().toISOString().slice(0, 10)} />
         <FrostWatchHere />
       </div>
       {now.length > 0 && (

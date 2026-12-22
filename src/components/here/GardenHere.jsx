@@ -1,6 +1,7 @@
 "use client";
 // Restored from client module 54475 (exports: FrostHere, FrostWatchHere, SowHere, YourGardenYear)
 import * as t from "react/jsx-runtime";
+import { useEffect, useState } from "react";
 import * as a from "next/link";
 import * as o from "@/lib/use-here";
 import * as i from "@/lib/garden-year";
@@ -407,7 +408,14 @@ export const SowHere = function ({ sow: e, name: a }) {
     </div>
   );
 };
-export const YourGardenYear = function ({ compact: e = false }) {
+/**
+ * `day` is the server's date (YYYY-MM-DD, UTC). The first render uses it, so the server's HTML and the browser's
+ * first pass read the same day; the visitor's own date takes over once the page has loaded. Reading the clock while
+ * rendering gave React error #418 wherever the local date differed from the server's.
+ */
+export const YourGardenYear = function ({ compact: e = false, day }) {
+  let [now, setNow] = useState(() => new Date(`${day}T00:00:00`));
+  useEffect(() => setNow(new Date()), []);
   let a = (0, o.useHere)(),
     // A known place whose frost dates came back "Rare" (Lisbon, Cape Town, the tropics) is frost-free, not a
     // zone-5 garden: gardenYear's calendar-led and tropical branches take a null frost record and the hemisphere.
@@ -423,7 +431,7 @@ export const YourGardenYear = function ({ compact: e = false }) {
       : frostFree
         ? null
         : i.DEFAULT_FROST,
-    s = new Date(),
+    s = now,
     n = (0, i.gardenYear)(s, r, {
       tropical: !!a.place && (0, i.isTropical)(a.place.lat),
       south,
