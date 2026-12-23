@@ -15,7 +15,7 @@ export default function NewsletterPage() {
       <Logo variant="badge" height={112} className="mb-6" />
       <p className="eyebrow text-moss">Newsletter</p>
       <h1 className="font-display mt-2 text-4xl sm:text-5xl font-semibold tracking-tight">The Weekly Field Note</h1>
-      <p className="mt-4 text-lg text-ink-2">A short weekly email, written for your town. It covers what matters outside where you live that week.</p>
+      <p className="mt-4 text-lg text-ink-2">A short weekly email, written for your town: what to plant, what&apos;s biting and what&apos;s in season.</p>
       <div className="mt-8 card p-6 sm:p-8">
         <p className="eyebrow">What each one will cover</p>
         <ul className="mt-3 space-y-2 text-ink-2">
