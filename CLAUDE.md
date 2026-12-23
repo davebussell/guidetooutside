@@ -1,6 +1,7 @@
 @AGENTS.md
 
 ## Deploy log
+- 2026-12-23: Git deploy `6b2c11973d52dd5a2026ede7` from `dc76efe` (PR #7; Dave's ask of 2026-12-23: endings and questions that fit why someone signed up; reread as an outsider, no separate checker available): nothing sends the Weekly Field Note yet, so the sign-up says so, asks for the town (filled in from the last place looked up; sent as `location`), and ends with a link to the guide for that town. When the first note goes out, change the two "hasn't started going out yet" lines in `src/components/NewsletterForm.jsx` and the llms.txt line.
 - 2026-12-22: Git deploy from `a079408` (Dave's yes in chat 2026-12-22, separate checker; checked live at 375 and 1280): /gardening uses the server's date for its first render, so React #418 is gone (no console errors live).
 - 2026-12-16: independent shelf live, Git deploy `6b220634ed700a9b2e4114e2` from `43e300c`; /learn/* 301 to /regions. Checked live at 375 and 1280: /foraging, /ground/rocks, /wildlife pass. /gardening logs React #418 (hydration text mismatch) on this deploy and on the one before it (`6b21d77fa8a03c24763499b0`): not caused by the shelf, still to fix.
 - 2026-12-15: independent shelf (PR #6, built 2026-12-04, Dave's OK to ship waiting work on 2026-12-15): see "Search visibility log" below.
