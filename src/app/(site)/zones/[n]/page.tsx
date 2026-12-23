@@ -276,9 +276,9 @@ export default async function ZonePage({ params }: { params: Promise<Params> }) 
       <section className="mt-12 card p-8 grid gap-6 md:grid-cols-[1.3fr_1fr] items-center bg-moss text-paper border-moss min-w-0 [&>*]:min-w-0">
         <div>
           <h2 className="font-display text-2xl font-semibold">The Weekly Field Note: {label}</h2>
-          <p className="mt-1 text-paper/90 text-sm">What to sow, which fish are active and what is ripening: one email a week, for your area.</p>
+          <p className="mt-1 text-paper/90 text-sm">A weekly email: what to sow, which fish are active and what is ripening. Add your town and it is written for that place.</p>
         </div>
-        <NewsletterForm source={`zone-${z.zone}`} location={label} />
+        <NewsletterForm source={`zone-${z.zone}`} location={label} askTown />
       </section>
     </div>
   );

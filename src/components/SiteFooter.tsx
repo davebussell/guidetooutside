@@ -49,7 +49,7 @@ export function SiteFooter() {
           <div className="min-w-0">
             <p className="eyebrow">The Weekly Field Note</p>
             <p className="mt-1.5 text-sm text-ink-2">
-              What is in season, which fish are active, and the week&apos;s weather and sky for your place. One email, Sunday evening.
+              A weekly email: what is in season, which fish are active, and the week&apos;s weather and sky for your place.
             </p>
             <div className="mt-3">
               <NewsletterForm source="footer" />

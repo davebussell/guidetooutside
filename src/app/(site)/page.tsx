@@ -213,9 +213,9 @@ export default function Home() {
           <div>
             <h2 className="font-display text-3xl font-semibold">The Weekly Field Note</h2>
             <p className="mt-2 text-paper/85">
-              A short email each Sunday evening: what to sow, which fish are active and what is ripening where you live.{" "}
+              A short weekly email: what to sow, which fish are active and what is ripening where you live.{" "}
               <Link href="/newsletter" className="underline">
-                Sample issue
+                What each one covers
               </Link>
               .
             </p>

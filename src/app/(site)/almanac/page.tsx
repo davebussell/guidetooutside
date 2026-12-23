@@ -166,7 +166,7 @@ export default async function AlmanacPage({ searchParams }: { searchParams: Prom
       <section className="mt-12 card p-8 grid gap-6 md:grid-cols-[1.3fr_1fr] items-center bg-moss text-paper border-moss min-w-0 [&>*]:min-w-0">
         <div>
           <h2 className="font-display text-2xl font-semibold">The Weekly Field Note</h2>
-          <p className="mt-1 text-paper/90 text-sm">Moon, frost and what is in season in your area. One email, Sunday evening.</p>
+          <p className="mt-1 text-paper/90 text-sm">A weekly email: the moon, frost and what is in season in your area.</p>
         </div>
         <NewsletterForm source="almanac" />
       </section>

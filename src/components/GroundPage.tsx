@@ -360,7 +360,7 @@ export async function GroundPage({ data }: { data: LocalData }) {
           />
           <NoteCTA
             title={<>The weekly field note for {place.name}</>}
-            body="One email, Sunday evening. Unsubscribe at any time."
+            body="A weekly email for this town. Unsubscribe at any time."
             source="ground"
             location={place.label}
           />

@@ -645,8 +645,8 @@ export async function HomesteadPlacePage({ place }: { place: Place }) {
 
         <NoteCTA
           className="mt-10"
-          title={<>The homesteading note for {place.name}, every week</>}
-          body="One email, Sunday evening. Unsubscribe anytime."
+          title={<>The weekly field note for {place.name}</>}
+          body="A weekly email for this town: what to plant, start or harvest, the week's weather and the moon. Unsubscribe at any time."
           source="place-homesteading"
           location={place.label}
         />

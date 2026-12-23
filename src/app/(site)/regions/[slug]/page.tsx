@@ -172,9 +172,9 @@ export default async function RegionPage({ params }: { params: Promise<Params> }
       <section className="mt-12 card p-8 grid gap-6 md:grid-cols-[1.3fr_1fr] items-center bg-moss text-paper border-moss min-w-0 [&>*]:min-w-0">
         <div>
           <h2 className="font-display text-2xl font-semibold">The Weekly Field Note for {theRegion(region.name)}</h2>
-          <p className="mt-1 text-paper/90 text-sm">One email a week, sent Sunday evening. It is tailored to a specific place once a location is set.</p>
+          <p className="mt-1 text-paper/90 text-sm">A weekly email. Add your town and it is written for that place, not the whole region.</p>
         </div>
-        <NewsletterForm source={`region-${region.slug}`} location={region.name} />
+        <NewsletterForm source={`region-${region.slug}`} location={region.name} askTown />
       </section>
 
     </div>

@@ -63,7 +63,7 @@ Each place has a local guide at /guide/<place>, with gardening, fishing, foragin
 ## About
 - [About Guide to Outside](https://guidetooutside.com/about): what the guide is, where its data comes from, what it is not, and how the site is paid for
 - [How it works](https://guidetooutside.com/how-it-works): how a postal code becomes a local, seasonal guide: geocoding, ten years of climate data, the forecast, the moon, nearby waters and the ecological region
-- [The Weekly Field Note](https://guidetooutside.com/newsletter): a short Sunday-evening email tuned to your area: frost warnings, what to plant, what's biting, what's ripening in the woods and the week's moon
+- [The Weekly Field Note](https://guidetooutside.com/newsletter): a short weekly email tuned to your area (not started yet; the page takes sign-ups): frost warnings, what to plant, what's biting, what's ripening in the woods and the week's moon
 
 ## Optional
 - [Graham Williamson](https://guidetooutside.com/about/graham-williamson): the botanist of southern Africa's deserts who inspires this guide, and his books

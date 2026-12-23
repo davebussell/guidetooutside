@@ -190,7 +190,7 @@ export default function FishingPage() {
       <section className="mt-16 card p-8 grid gap-6 md:grid-cols-[1.3fr_1fr] items-center bg-moss text-paper border-moss min-w-0 [&>*]:min-w-0">
         <div>
           <h2 className="font-display text-2xl font-semibold">The Weekly Field Note</h2>
-          <p className="mt-1 text-paper/90 text-sm">One email a week for your area, sent Sunday evening. Unsubscribe at any time.</p>
+          <p className="mt-1 text-paper/90 text-sm">A weekly email for your town: which fish are active and the best feeding period. Unsubscribe at any time.</p>
         </div>
         <NewsletterForm source="topic-fishing" />
       </section>

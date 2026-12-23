@@ -144,7 +144,7 @@ export default function GroundIndex() {
       <section className="mt-16 card p-8 grid gap-6 md:grid-cols-[1.3fr_1fr] items-center bg-moss text-paper border-moss min-w-0 [&>*]:min-w-0">
         <div>
           <h2 className="font-display text-2xl font-semibold">The Weekly Field Note</h2>
-          <p className="mt-1 text-paper/90 text-sm">One email a week, tuned to your area. Unsubscribe anytime.</p>
+          <p className="mt-1 text-paper/90 text-sm">A weekly email for your town. Unsubscribe at any time.</p>
         </div>
         <NewsletterForm source="topic-ground" />
       </section>

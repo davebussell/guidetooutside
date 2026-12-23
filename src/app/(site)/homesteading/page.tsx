@@ -234,7 +234,7 @@ export default function HomesteadingPage() {
         <PlaceFinder title="Homestead guides by place" section="homesteading" accent="text-moss" />
       </div>
 
-      <NoteCTA className="mt-16" title="The Weekly Field Note" body="One email a week for your area, sent Sunday evening. Unsubscribe at any time." source="topic-homesteading" />
+      <NoteCTA className="mt-16" title="The Weekly Field Note" body="A weekly email for your town: what to plant, start or harvest, the week's weather and the moon. Unsubscribe at any time." source="topic-homesteading" />
       <IndependentShelf topic="homesteading" className="mt-16" />
     </div>
   );

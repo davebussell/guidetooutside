@@ -105,7 +105,7 @@ export default async function DayPlacePage({ params }: { params: Promise<PlacePa
         <NoteCTA
           className="mt-12"
           title={<>The week ahead for {place.name}</>}
-          body="One email, Sunday evening. Unsubscribe at any time."
+          body="A weekly email: the week's weather, the moon and what is in season here. Unsubscribe at any time."
           source="the-day"
           location={place.label}
         />

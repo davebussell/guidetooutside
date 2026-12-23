@@ -402,10 +402,10 @@ export async function PlaceTopicPage({
           className="mt-10"
           title={
             <>
-              The {section} note for {place.name}, every week
+              The weekly field note for {place.name}
             </>
           }
-          body="One email, Sunday evening. Unsubscribe anytime."
+          body="A weekly email for this town: what to plant, which fish are active and what is ripening. Unsubscribe at any time."
           source={`place-${section}`}
           location={place.label}
         />

@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong className="text-ink">Newsletter.</strong>
-          {" If you subscribe, we keep your email address and the area you subscribed from so we can send you a relevant weekly note. Every email has an unsubscribe link."}
+          {" If you subscribe, we keep your email address and the area you subscribed from so we can send you a relevant weekly note. Every note will have an unsubscribe link."}
         </p>
         <p>
           <strong className="text-ink">Shared spaces (closed).</strong>

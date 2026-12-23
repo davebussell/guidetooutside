@@ -133,8 +133,8 @@ export default async function GuidePage({ params }: { params: Promise<PlaceParam
 
         <NoteCTA
           className="mt-12"
-          title={<>Get this guide for {place.name} every week</>}
-          body="Frost warnings, what's biting, what's ripening. One email, Sunday evening."
+          title={<>The weekly field note for {place.name}</>}
+          body="A weekly email: frost warnings, what's biting, what's ripening. Unsubscribe at any time."
           source="guide"
           location={place.label}
         />
