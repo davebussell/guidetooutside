@@ -28,7 +28,7 @@ export default function AboutPage() {
         <p>It is not a rulebook and not an identification authority. Fishing seasons, limits and licence requirements change every year; confirm them with the regulator for the water. Never eat a wild plant or mushroom you cannot identify with certainty; use at least two reliable field guides or a local expert.</p>
         <p>
           {(process.env.NEXT_PUBLIC_ADSENSE_CLIENT ? "The site is kept free by Google AdSense ads on the main pages. " : "The site carries no advertising at present. ") + "Books marked as supporting an organisation are sold by that organisation from its own shop, so the money goes to its work; other book links go to Bookshop.org, whose profits go to independent bookshops, and some of those may earn the site a small commission. The brands on the gifts shelves are 1% for the Planet members, and some of their links may become affiliate links. We list registered charities and public bodies only, and we receive nothing from anything you give them. Questions or corrections: "}
-          <a className="underline" href="mailto:hello@guidetooutside.com">hello@guidetooutside.com</a>
+          <a className="underline" href="mailto:contact@guidetooutside.com">contact@guidetooutside.com</a>
           .
         </p>
         <h2 className="font-display text-2xl font-semibold text-ink pt-2">Who inspires it</h2>

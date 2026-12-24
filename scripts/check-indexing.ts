@@ -1,8 +1,9 @@
 /**
  * Indexing and brand check (14 November 2026, the move to guidetooutside.com).
  *
- * 1. The launch scope: only audited Canadian towns are indexed. Every other town page carries `noindex, follow` and
- *    is absent from the sitemap; a region is listed only while it holds an indexed town; the kids' books are held back.
+ * 1. The index scope: the pre-built Canadian and US towns are indexed (US since 23 December 2026). Every other town
+ *    page carries `noindex, follow` and is absent from the sitemap; a region is listed only while it holds an indexed
+ *    town; the kids' books are held back.
  * 2. Nothing in the source names the site's former brand, domain or identifiers.
  *
  * Run: npx esbuild scripts/check-indexing.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=<scratch>/x.mjs && node <scratch>/x.mjs
@@ -38,7 +39,7 @@ const SECTIONS: PlaceSection[] = ["guide", "gardening", "fishing", "foraging", "
 const urls = sitemap().map((e) => e.url);
 const paths = new Set(urls.map((u) => u.replace(SITE.url, "")));
 
-// ---- 1. the launch scope ------------------------------------------------------------------------------------------
+// ---- 1. the index scope -------------------------------------------------------------------------------------------
 ok(SITE.url === "https://guidetooutside.com" || !!process.env.NEXT_PUBLIC_SITE_URL, `site url is ${SITE.url}`);
 ok(urls.every((u) => u.startsWith(SITE.url)), "every sitemap url is on the site's own address");
 for (const slug of HELD_BACK) {
@@ -61,7 +62,8 @@ for (const p of KNOWN_PLACES) {
 ok(!placeIndexed("guide", "a-town-somebody-typed"), "a town outside the pre-built list is never indexed");
 const towns = indexedTowns();
 ok(towns.length > 0, "at least one town is indexed");
-ok(towns.every((p) => (p.countryCode ?? "").toUpperCase() === "CA"), "every indexed town is Canadian (launch scope)");
+ok(towns.every((p) => ["CA", "US"].includes((p.countryCode ?? "").toUpperCase())), "every indexed town is Canadian or American");
+ok(towns.some((p) => (p.countryCode ?? "").toUpperCase() === "US"), "US towns are indexed (23 December 2026)");
 for (const r of ECOREGIONS as { slug: string }[]) {
   const has = towns.some((p) => (classifyEcoregion(p.lat, p.lon) as { slug: string } | null)?.slug === r.slug);
   ok(regionIndexed(r.slug) === has, `region ${r.slug}: indexed only with an indexed town`);
@@ -84,9 +86,9 @@ for (const f of ["src/app", "src/components", "src/lib"].flatMap((d) => walk(d))
 }
 const rb = robots();
 ok(String(rb.sitemap) === `${SITE.url}/sitemap.xml`, "robots.txt names the site's own sitemap");
-// Pinned for the launch: Ottawa and Halifax in, Vancouver held back, Boston and Paris out.
+// Pinned: Ottawa and Halifax in, all of Canada and (since 23 December 2026) the pre-built US towns in, Paris out.
 ok(placeIndexed("fishing", "ottawa-ontario") && placeIndexed("gardening", "halifax-nova-scotia"), "pin: Ottawa and Halifax are indexed");
-ok(townIndexed("vancouver-british-columbia") && townIndexed("whitehorse-yukon") && !townIndexed("boston-massachusetts") && !townIndexed("paris-france"), "pin: all of Canada (Vancouver, Whitehorse) is indexed; Boston and Paris are not");
+ok(townIndexed("vancouver-british-columbia") && townIndexed("whitehorse-yukon") && townIndexed("boston-massachusetts") && !townIndexed("paris-france"), "pin: all of Canada (Vancouver, Whitehorse) and Boston are indexed; Paris is not");
 
 // ---- 1b. only North America is served (src/lib/scope.ts) ---------------------------------------------------------
 // Dave, 14 November 2026: "narrow the site down to just North America to start. Don't let Europe or Africa find

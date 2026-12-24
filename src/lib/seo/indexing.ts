@@ -16,9 +16,13 @@
  * To bring a page type back, add it here and to the sitemap together.
  *
  * Launch scope of guidetooutside.com (decided 14 November 2026): every page stays up for readers, but only
- * Canadian towns are indexed to start, and only those whose pages have been read against primary sources (the
- * town-by-town audit). The rest carry `noindex, follow` and stay out of the sitemap until they are added here:
- * a country joins INDEXED_COUNTRIES when its towns are audited; a town leaves HELD_BACK when its audit is done.
+ * Canadian towns were indexed to start, and only those whose pages had been read against primary sources (the
+ * town-by-town audit). The rest carry `noindex, follow` and stay out of the sitemap until they are added here.
+ * 23 December 2026 (Dave: "cover everything in Canada and the US very extensively ... make sure there's indexed pages
+ * for every single town and city", staged): the United States joined, so every pre-built Canadian and US town is
+ * indexed. More towns join the pre-built list in weekly batches, biggest cities first, each batch only once its
+ * pages carry their own local data and Google is taking the batch before (portfolio-hq queue). A town leaves
+ * HELD_BACK when its pages are fixed.
  * A region page is indexed while it holds at least one indexed town. The kids' picture-book section is held back
  * too. scripts/check-indexing.ts holds the sitemap and every page's robots line to this file.
  */
@@ -36,16 +40,17 @@ export const INDEXED_PLACE_SECTIONS: readonly PlaceSection[] = ["guide", "garden
 /** Kept out of the index, links still followed. */
 export const NOINDEX: NonNullable<Metadata["robots"]> = { index: false, follow: true };
 
-/** Countries whose towns are indexed. Canada first; others join as their towns are audited. */
-export const INDEXED_COUNTRIES: readonly string[] = ["CA"];
+/** Countries whose towns are indexed: Canada since launch, the United States since 23 December 2026. */
+export const INDEXED_COUNTRIES: readonly string[] = ["CA", "US"];
 
 /**
- * Towns in an indexed country whose own pages have not yet been read against sources. Empty since 14 November 2026,
- * when Day 5 audited and fixed the last twelve Canadian towns: every Canadian town is indexed.
+ * Towns in an indexed country kept out of the index while their pages are fixed. Empty: every Canadian town was read
+ * against sources by 14 November 2026 (the Day 5 audit); the US towns joined on 23 December 2026 without a
+ * town-by-town audit, so a US town whose pages turn out wrong goes here until they are fixed.
  */
 export const HELD_BACK: readonly string[] = [];
 
-/** Whether a town's pages are in the index at all: a pre-built town, in an indexed country, already audited. */
+/** Whether a town's pages are in the index at all: a pre-built town, in an indexed country, not held back. */
 export function townIndexed(slug: string): boolean {
   const p = knownPlace(slug);
   return !!p && INDEXED_COUNTRIES.includes((p.countryCode ?? "").toUpperCase()) && !HELD_BACK.includes(p.slug);

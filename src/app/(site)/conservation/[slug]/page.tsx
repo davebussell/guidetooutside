@@ -42,8 +42,8 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 export const revalidate = 3600;
 
-/** The address site.ts gives for the site (the OpenStreetMap user agent and the about page use it too). */
-const EDITOR = "hello@guidetooutside.com";
+/** The site's contact address, as on the about and privacy pages. */
+const EDITOR = "contact@guidetooutside.com";
 
 const KIND_LABEL: Record<Organisation["kind"], string> = {
   charity: "Charity",

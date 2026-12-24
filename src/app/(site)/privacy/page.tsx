@@ -47,7 +47,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           {"Questions: "}
-          <a className="underline" href="mailto:hello@guidetooutside.com">hello@guidetooutside.com</a>
+          <a className="underline" href="mailto:contact@guidetooutside.com">contact@guidetooutside.com</a>
         </p>
       </div>
     </article>

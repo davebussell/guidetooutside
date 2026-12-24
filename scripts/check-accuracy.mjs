@@ -21,7 +21,7 @@
  *              lake wording only within 25 km of a Great Lake; leaf wording only in leaf-on season;
  *              each day phase has its own caption
  *   crops      no harvest before sowing plus days to maturity; "sow now" lists only crops sowable today
- *   indexing   only audited Canadian towns are indexed and in the sitemap (launch scope); nothing in the
+ *   indexing   only pre-built Canadian and US towns are indexed and in the sitemap; nothing in the
  *              source names the site's former brand, domain or identifiers
  *   water      tidal rivers and estuaries are not the open sea; "open sea" wording only on the open coast; a
  *              failed map look-up never prints "no named water"

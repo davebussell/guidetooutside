@@ -19,7 +19,7 @@ with the date. Never re-add them.
 | Teresa Marrone, Kathy Yerich / AdventureKEEN | /foraging and the mushroom pages | through AdventureKEEN | not yet | |
 | Lone Pine Publishing: Barron's mushrooms; Pacific Salmon Field Guide | /foraging, /fishing, /wildlife | info@lonepinepublishing.com | not yet | Prof. George Barron died in October 2024: write to the publisher only. |
 | Joseph R. Tomelleri (illustrator, Pacific Salmon) | /fishing, /wildlife | americanfishes.com | not yet | |
-| Michael Phillips / Chelsea Green: Mycorrhizal Planet | /gardening, /ground, /homesteading | Chelsea Green contact page | not yet | |
+| Michael Phillips / Chelsea Green: Mycorrhizal Planet | /gardening, /ground, /homesteading | publicity@chelseagreen.com | not yet | Michael Phillips died in 2022: write to the publisher only. Chelsea Green has been part of Rizzoli International Publications since May 2024 (its about page), and the card says so. |
 | Mountain Press: Roadside Geology | /ground, /ground/rocks | mountain-press.com | not yet | |
 
 The note (keep it short and human; no tracking links):

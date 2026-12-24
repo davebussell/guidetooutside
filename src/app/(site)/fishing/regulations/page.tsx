@@ -69,7 +69,7 @@ export default function RegulationsPage() {
       )}
       <p className="mt-6 text-xs text-ink-2">
         Tidal and ocean fisheries in Canada are federally managed by Fisheries and Oceans Canada; many US coastal states split freshwater and saltwater
-        licences. Report broken or outdated links to hello@guidetooutside.com.
+        licences. Report broken or outdated links to contact@guidetooutside.com.
       </p>
       {/* The seafood guide for the reader's country, and local food. */}
       <FoodPanel place={null} section="fishing" nearby className="mt-14" />

@@ -76,7 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...many("/gardening/crops", REF.crops, "monthly", 0.7),
     ...many("/gardening/recipes", REF.recipes, "yearly", 0.6),
     ...many("/wildlife", HOME.creatures.map((c) => c.slug).filter((slug) => !!getCreature(slug)), "monthly", 0.7),
-    // Regions and towns: the launch scope only (Canada first; src/lib/seo/indexing.ts).
+    // Regions and towns: the pre-built Canadian and US towns (src/lib/seo/indexing.ts).
     ...many("/regions", (ECOREGIONS as { slug: string }[]).map((r) => r.slug).filter(regionIndexed), "monthly", 0.8),
     page("/zones", "monthly", 0.9),
     ...many("/zones", ZONES.map(String), "monthly", 0.8),
